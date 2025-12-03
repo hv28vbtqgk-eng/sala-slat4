@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SALA SLAT 4</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        background: #020b1a;
+        color: #00eaff;
+        font-family: "Orbitron", sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+    h1 {
+        font-size: 32px;
+        margin-bottom: 20px;
+        text-shadow: 0px 0px 10px #00eaff;
+    }
+    #countdown {
+        font-size: 70px;
+        font-weight: bold;
+        letter-spacing: 4px;
+        text-shadow: 0px 0px 20px #00eaff;
+    }
+    .neon-border {
+        border: 2px solid #00eaff;
+        padding: 20px 40px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 15px #00eaff;
+    }
+</style>
+</head>
+<body>
+
+<h1>SALA SLAT 4</h1>
+<div id="countdown" class="neon-border">00:00:00</div>
+
+<script>
+    function updateTimer() {
+        const now = new Date();
+        const target = new Date();
+        target.setHours(21, 0, 0, 0); // 9:00 PM
+
+        if (now > target) {
+            target.setDate(target.getDate() + 1);
+        }
+
+        const diff = target - now;
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("countdown").textContent =
+            `${String(hours).padStart(2, '0')}:` +
+            `${String(minutes).padStart(2, '0')}:` +
+            `${String(seconds).padStart(2, '0')}`;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+</script>
+
+</body>
+</html>
